@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TDM Networks — Retail Branding, MICE, Digital Marketing, Merchandise &amp; Experiential</title>
+  <meta name="description" content="TDM Networks puts brands in front of people: retail branding, MICE corporate events, digital marketing and websites, branded merchandise and experiential marketing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23FE1616'/%3E%3Ctext x='32' y='42' font-family='Arial Black,Arial' font-weight='900' font-size='24' fill='%23fff' text-anchor='middle'%3ETDM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/modules.css">
+  <link rel="stylesheet" href="css/sections/leadership.css">
+  <link rel="stylesheet" href="css/sections/partners.css">
+  <link rel="stylesheet" href="css/sections/featured.css">
+  <link rel="stylesheet" href="css/sections/testimonials.css">
+  <link rel="stylesheet" href="css/sections/contact.css">
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body data-page="home">
+<div id="tdmLoader" aria-hidden="true">
+  <canvas id="ldGx"></canvas>
+  <span class="ld-skip">Tap to skip</span>
+  <div class="ld-ui">
+    <div class="ld-brand"><div class="ld-logo"></div><small>A unit of TDM Group</small></div>
+    <div class="ld-pct"><span id="ldPct">00</span><i></i><em id="ldMsg">Gathering the galaxy</em></div>
+  </div>
+  <div class="ld-iris"></div>
+</div>
+  <!-- nav, menu, footer and sound toggle are injected by js/components/layout.js -->
+  <div id="page">
+    <main id="main">
+
+  <!-- ===== 01 · banner: headline + earth + what we do ===== -->
+  <section class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="aura a"></div>
+  <div class="aura b"></div>
+  <div class="vign"></div>
+
+  <!-- ===== the earth + orbiting service cards (three.js) ===== -->
+  <div class="hero-globe" id="what-we-do" aria-label="What we do">
+    <canvas id="heroGlobeCv" aria-hidden="true"></canvas>
+    <svg class="g-lines" id="heroLines" aria-hidden="true"></svg>
+    <div class="you-tag" id="youTag" aria-hidden="true"><i></i><span><small>You are here</small><b id="youCity">Locating…</b></span></div>
+
+    <!-- one card per service. data-lat / data-lng = the city it is pinned to on the globe -->
+    <article class="gcard" data-lat="19.08" data-lng="72.88" style="--c:#FD6508" tabindex="0">
+      <header><span>01 · Retail branding</span><i></i></header>
+      <div class="gc-body">
+        <div class="gc-art"><svg viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M14 26h92l-7-16H21z" fill="rgba(255,255,255,.28)"/><path d="M14 26c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0c0 5 8 5 8 0"/><rect x="18" y="32" width="84" height="32" rx="2"/><rect x="26" y="40" width="22" height="24"/><rect x="58" y="40" width="36" height="14" fill="rgba(255,255,255,.22)"/></g></svg></div>
+        <div class="gc-txt"><h3>Retail branding that sells in-store</h3><p>Shop signage, in-store displays, window graphics and shelf branding — designed, produced and installed across your outlets.</p></div>
+      </div>
+      <footer><span class="gc-chips"><em>Signage</em><em>Displays</em><em>Install</em></span><span class="gc-city">● Mumbai</span></footer>
+    </article>
+    <article class="gcard" data-lat="12.97" data-lng="77.59" style="--c:#2FA9D6" tabindex="0">
+      <header><span>02 · Digital marketing</span><i></i></header>
+      <div class="gc-body">
+        <div class="gc-art"><svg viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="2.2"><rect x="14" y="8" width="92" height="52" rx="3" fill="rgba(255,255,255,.22)"/><path d="M14 18h92"/><circle cx="21" cy="13" r="1.5" fill="#fff"/><circle cx="27" cy="13" r="1.5" fill="#fff"/><path d="M24 46l14-12 10 8 16-16 20 14" stroke-width="2.6" stroke-linecap="round"/></g></svg></div>
+        <div class="gc-txt"><h3>Websites and campaigns that sell</h3><p>We build the website that showcases your product, then run the ads, social and SEO that bring people to it.</p></div>
+      </div>
+      <footer><span class="gc-chips"><em>Website</em><em>Social</em><em>Ads + SEO</em></span><span class="gc-city">● Bengaluru</span></footer>
+    </article>
+    <article class="gcard" data-lat="28.61" data-lng="77.21" style="--c:#FE1616" tabindex="0">
+      <header><span>03 · Merchandise</span><i></i></header>
+      <div class="gc-body">
+        <div class="gc-art"><svg viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M14 22l12-10h10c2 5 10 5 12 0h10l12 10-8 9-6-4v31H28V27l-6 4z" fill="rgba(255,255,255,.28)"/><rect x="76" y="30" width="32" height="28" rx="2" fill="rgba(255,255,255,.18)"/><path d="M74 30h36M92 30v28M92 30c-4-8-14-8-12-2 2 4 12 2 12 2zM92 30c4-8 14-8 12-2-2 4-12 2-12 2z"/></g></svg></div>
+        <div class="gc-txt"><h3>Branded merchandise people keep</h3><p>Corporate gifts, apparel, welcome kits and promotional products — sourced, branded and delivered on time.</p></div>
+      </div>
+      <footer><span class="gc-chips"><em>Apparel</em><em>Gifts</em><em>Kits</em></span><span class="gc-city">● New Delhi</span></footer>
+    </article>
+    <article class="gcard" data-lat="25.20" data-lng="55.27" style="--c:#FE9D01" tabindex="0">
+      <header><span>04 · MICE</span><i></i></header>
+      <div class="gc-body">
+        <div class="gc-art"><svg viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="38" y="8" width="44" height="26" rx="2" fill="rgba(255,255,255,.28)"/><path d="M30 40h60"/><circle cx="34" cy="52" r="5"/><circle cx="52" cy="54" r="5"/><circle cx="70" cy="54" r="5"/><circle cx="88" cy="52" r="5"/></g></svg></div>
+        <div class="gc-txt"><h3>Corporate events, organised for you</h3><p>Meetings, incentives, conferences and exhibitions — venue, travel, stage and on-ground team, all handled.</p></div>
+      </div>
+      <footer><span class="gc-chips"><em>Meetings</em><em>Summits</em><em>Expos</em></span><span class="gc-city">● Dubai</span></footer>
+    </article>
+    <article class="gcard" data-lat="1.35" data-lng="103.82" style="--c:#C9110F" tabindex="0">
+      <header><span>05 · Experiential</span><i></i></header>
+      <div class="gc-body">
+        <div class="gc-art"><svg viewBox="0 0 120 70"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M60 8l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z" fill="rgba(255,255,255,.3)"/><path d="M22 58h76M30 58l6-12M90 58l-6-12"/></g></svg></div>
+        <div class="gc-txt"><h3>Experiences people film and share</h3><p>Pop-ups, activations and brand moments that put your product straight into people’s hands.</p></div>
+      </div>
+      <footer><span class="gc-chips"><em>Pop-ups</em><em>Activations</em><em>Sampling</em></span><span class="gc-city">● Singapore</span></footer>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <div class="col-left">
+      <span class="tag js-fade"><i class="dot pulse"></i> We do <span class="word-cube" id="wordCube" aria-label="Retail branding, MICE, Digital marketing, Merchandise, Experiential marketing"><b>Retail branding</b><b>MICE &amp; events</b><b>Digital marketing</b><b>Merchandise</b><b>Experiential</b></span></span>
+      <h1>
+        <span class="ln"><span>Branding</span></span>
+        <span class="ln"><span>with <em>expertise</em>,</span></span>
+        <span class="ln"><span><em>seen</em> everywhere</span></span>
+      </h1>
+      <p class="lede js-fade">Retail branding, corporate events, the website that sells your product, merchandise people keep and moments they remember — TDM plans, builds and runs it end to end.</p>
+      <div class="actions js-fade">
+        <a class="btn btn-primary" href="#contact">Start a campaign →</a>
+        <a class="btn btn-ghost" href="#clients">See brands we’ve scaled</a>
+      </div>
+      <div class="stats js-fade">
+        <span class="stat"><i style="background:var(--amber)"></i> <b>40+</b> cities</span>
+        <span class="stat"><i style="background:var(--red)"></i> <b>1,200+</b> stores branded</span>
+        <span class="stat"><i style="background:var(--azure)"></i> <b>600+</b> events run</span>
+      </div>
+
+      <!-- visitor location panel — filled by js/core/visitor-location.js -->
+      <aside class="panel loc-panel js-panel" aria-live="polite">
+        <h2>You’re viewing from <i class="dot pulse"></i></h2>
+        <p class="figure" id="locCity">Locating…</p>
+        <p class="loc-sub" id="locSub">&nbsp;</p>
+        <div class="meta">
+          <div>Nearest TDM desk<b id="locDesk">—</b></div>
+          <div>Distance<b id="locDist">—</b></div>
+        </div>
+        <button class="loc-btn" id="locPrecise" type="button">Use precise location</button>
+      </aside>
+    </div>
+  </div>
+  </section>
+
+<!-- ===== 02 · our modules — TDM cubes build a screen that turns through 10 screens, 2 per module (js/sections/modules.js) ===== -->
+<section class="sec mod" id="modules">
+  <div class="mod-pin">
+    <div class="mod-copy">
+      <span class="over">What we do · our modules</span>
+      <h2 class="mod-h">
+        <span class="ln mod-intro"><span>Five modules,</span></span>
+        <span class="ln"><span><span class="mod-drum" id="modDrum"><b>one board</b></span></span></span>
+      </h2>
+      <p class="mod-sub" id="modSub"><span>Keep scrolling — TDM cubes build the board, then it turns through everything we do.</span></p>
+      <ol class="mod-list" id="modList">
+        <li><button type="button" style="--c:#FD6508"><span>01</span>Retail branding<i></i></button></li>
+        <li><button type="button" style="--c:#FE9D01"><span>02</span>MICE<i></i></button></li>
+        <li><button type="button" style="--c:#2FA9D6"><span>03</span>Digital marketing<i></i></button></li>
+        <li><button type="button" style="--c:#FE1616"><span>04</span>Merchandise<i></i></button></li>
+        <li><button type="button" style="--c:#C9110F"><span>05</span>Experiential<i></i></button></li>
+      </ol>
+      <div class="mod-bar"><i id="modBar"></i></div>
+    </div>
+    <div class="mod-stage">
+      <div class="mod-count"><b id="modNum">01</b>/ 05</div>
+      <div class="mod-frame"><div class="mod-board" id="modBoard"><div class="mod-dots" id="modDots"></div></div></div>
+      <div class="mod-legs"><i></i><i></i></div>
+      <div class="mod-ground"></div>
+      <p class="mod-hint">Scroll to turn the board</p>
+    </div>
+  </div>
+
+  <!-- the ten screens, two per module — edit text here. data-m = module (0-4), data-s = screen title shown under the heading -->
+  <template id="modFaces">
+    <!-- 01 · Retail branding -->
+    <div class="mf" data-m="0" data-s="Store signage &amp; façades" style="--bg:linear-gradient(135deg,#FE1616,#FD6508 55%,#FE9D01)">
+      <div class="mf-txt"><span class="mf-k">01 · Retail branding · 1/2</span><h3>Stores people<br>stop at</h3>
+        <p>Shop signage, façades, glow signs and window graphics — designed, produced and installed across every outlet.</p>
+        <ul><li>Glow signs</li><li>Façades</li><li>Window graphics</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><path d="M14 54h192l-16-36H30z" class="v-fill"/><path d="M14 54c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0c0 9 16 9 16 0"/><rect x="22" y="66" width="176" height="96" rx="3"/><rect x="34" y="84" width="54" height="78"/><rect x="104" y="84" width="82" height="48" class="v-fill"/><rect x="62" y="26" width="96" height="20" rx="4" class="v-glow"/><text x="110" y="41" class="v-t">YOUR BRAND</text></svg></div>
+    </div>
+    <div class="mf" data-m="0" data-s="In-store displays &amp; POS" style="--bg:linear-gradient(135deg,#E8460B,#FD6508 50%,#FEB431)">
+      <div class="mf-txt"><span class="mf-k">01 · Retail branding · 2/2</span><h3>Displays that<br>sell the shelf</h3>
+        <p>Gondola ends, shelf strips, standees and point-of-sale units that turn browsers into buyers inside the store.</p>
+        <ul><li>POS units</li><li>Shelf branding</li><li>Standees</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><rect x="18" y="20" width="110" height="140" rx="3"/><path d="M18 62h110M18 104h110M18 146h110"/><rect x="28" y="38" width="16" height="24" class="v-fill v-pop"/><rect x="50" y="34" width="16" height="28" class="v-fill v-pop"/><rect x="72" y="40" width="16" height="22" class="v-fill v-pop"/><rect x="94" y="36" width="16" height="26" class="v-fill v-pop"/><rect x="28" y="80" width="22" height="24" class="v-fill v-pop"/><rect x="58" y="78" width="22" height="26" class="v-fill v-pop"/><rect x="88" y="82" width="22" height="22" class="v-fill v-pop"/><rect x="146" y="50" width="56" height="78" rx="4" class="v-fill"/><path d="M174 128v32M158 160h32"/><text x="174" y="84" class="v-t">50%</text><text x="174" y="102" class="v-s">OFF</text></svg></div>
+    </div>
+    <!-- 02 · MICE -->
+    <div class="mf" data-m="1" data-s="Conferences &amp; summits" style="--bg:linear-gradient(135deg,#E07A00,#FE9D01 55%,#F2C14E)">
+      <div class="mf-txt"><span class="mf-k">02 · MICE · 1/2</span><h3>Conferences<br>that run on time</h3>
+        <p>Venue, stage, AV, registrations and the on-ground team — dealer meets and summits handled end to end.</p>
+        <ul><li>Summits</li><li>Dealer meets</li><li>Stage &amp; AV</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><rect x="40" y="14" width="140" height="70" rx="4" class="v-fill"/><path d="M60 64l22-20 18 14 26-24 34 26" class="v-draw"/><path d="M20 98h180"/><circle cx="34" cy="128" r="9"/><circle cx="62" cy="134" r="9"/><circle cx="90" cy="138" r="9"/><circle cx="130" cy="138" r="9"/><circle cx="158" cy="134" r="9"/><circle cx="186" cy="128" r="9"/><path d="M98 98v-8h24v8" /></svg></div>
+    </div>
+    <div class="mf" data-m="1" data-s="Incentive trips &amp; exhibitions" style="--bg:linear-gradient(135deg,#D96A00,#FE9D01 50%,#FFC94D)">
+      <div class="mf-txt"><span class="mf-k">02 · MICE · 2/2</span><h3>Trips &amp; expos<br>teams remember</h3>
+        <p>Incentive travel for top performers and exhibition stalls that pull a crowd — travel, stay, build and staffing.</p>
+        <ul><li>Incentive trips</li><li>Expo stalls</li><li>Travel desk</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><path d="M20 160V70l50-26 50 26v90z" class="v-fill"/><rect x="44" y="96" width="52" height="34"/><path d="M20 70h100"/><path d="M150 44l58-20-14 22 12 14-18-6-20 22 4-24z" class="v-fly"/><path d="M134 160h70M150 160v-40h40v40" /></svg></div>
+    </div>
+    <!-- 03 · Digital marketing -->
+    <div class="mf" data-m="2" data-s="Social &amp; performance ads" style="--bg:linear-gradient(135deg,#1F8DB8,#2FA9D6 50%,#54C4E9)">
+      <div class="mf-txt"><span class="mf-k">03 · Digital marketing · 1/2</span><h3>Ads that<br>pay back</h3>
+        <p>Social media, Meta and Google ads run on data — creatives, targeting and weekly optimisation tied to leads and sales.</p>
+        <ul><li>Social media</li><li>Meta &amp; Google ads</li><li>ROAS</li></ul></div>
+      <div class="mf-vis"><div class="ui ui-dash"><div class="ui-top"><i></i><i></i><i></i><b>Campaigns</b></div>
+        <div class="ui-kpis"><span><small>ROAS</small><b>4.1x</b></span><span><small>Leads</small><b>2,480</b></span><span><small>CPL</small><b>₹86</b></span></div>
+        <div class="ui-bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:72%"></i><i style="--h:88%"></i></div></div></div>
+    </div>
+    <div class="mf" data-m="2" data-s="Websites &amp; SEO" style="--bg:linear-gradient(135deg,#1679A3,#2FA9D6 55%,#7ED6F2)">
+      <div class="mf-txt"><span class="mf-k">03 · Digital marketing · 2/2</span><h3>Found first<br>on Google</h3>
+        <p>Fast websites that showcase your product, with SEO and content that move you up the search results.</p>
+        <ul><li>Websites</li><li>SEO</li><li>Content</li></ul></div>
+      <div class="mf-vis"><div class="ui ui-serp"><div class="ui-top"><i></i><i></i><i></i><b>google.com</b></div>
+        <div class="ui-search">best agency near me</div>
+        <div class="ui-res on"><b>#1 · yourbrand.com</b><small>Fast, mobile-first, ranking</small></div>
+        <div class="ui-res"><b>#2 · competitor.com</b><small>&nbsp;</small></div><div class="ui-res"><b>#3 · another.in</b><small>&nbsp;</small></div></div></div>
+    </div>
+    <!-- 04 · Merchandise -->
+    <div class="mf" data-m="3" data-s="Corporate gifts &amp; welcome kits" style="--bg:linear-gradient(135deg,#9E0D0B,#FE1616 60%,#FD6508)">
+      <div class="mf-txt"><span class="mf-k">04 · Merchandise · 1/2</span><h3>Gifts people<br>actually keep</h3>
+        <p>Corporate gift boxes, onboarding welcome kits and festive hampers — sourced, branded and delivered on time.</p>
+        <ul><li>Gift boxes</li><li>Welcome kits</li><li>Hampers</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><rect x="46" y="70" width="128" height="90" rx="4" class="v-fill"/><rect x="36" y="48" width="148" height="24" rx="4"/><path d="M110 48v112M110 48c-14-30-48-30-40-6 6 12 40 6 40 6zM110 48c14-30 48-30 40-6-6 12-40 6-40 6z" class="v-draw"/><text x="148" y="126" class="v-t">TDM</text></svg></div>
+    </div>
+    <div class="mf" data-m="3" data-s="Apparel &amp; promo products" style="--bg:linear-gradient(135deg,#B30F0D,#FE1616 55%,#FF6A3D)">
+      <div class="mf-txt"><span class="mf-k">04 · Merchandise · 2/2</span><h3>Your brand,<br>worn everywhere</h3>
+        <p>T-shirts, caps, uniforms, bottles and desk kits — printed or embroidered in your brand colours at any scale.</p>
+        <ul><li>Apparel</li><li>Uniforms</li><li>Promo products</li></ul></div>
+      <div class="mf-vis"><svg viewBox="0 0 220 170" class="v-line"><path d="M30 40l30-18h20c4 10 24 10 28 0h20l30 18-14 24-14-8v94H58V56l-14 8z" class="v-fill"/><text x="94" y="100" class="v-t">TDM</text><rect x="168" y="86" width="26" height="72" rx="8"/><rect x="174" y="76" width="14" height="10" rx="2"/></svg></div>
+    </div>
+    <!-- 05 · Experiential — software, CRM, websites and SaaS -->
+    <div class="mf" data-m="4" data-s="CRM &amp; custom software" style="--bg:linear-gradient(135deg,#7A0B09,#C9110F 50%,#FD6508)">
+      <div class="mf-txt"><span class="mf-k">05 · Experiential · 1/2</span><h3>CRM built<br>for your team</h3>
+        <p>Custom CRM and business software — leads, pipelines, follow-ups and reports in one place, built around how you sell.</p>
+        <ul><li>CRM</li><li>Lead pipelines</li><li>Dashboards</li></ul></div>
+      <div class="mf-vis"><div class="ui ui-crm"><div class="ui-top"><i></i><i></i><i></i><b>TDM CRM</b></div>
+        <div class="ui-cols"><div><small>New</small><i></i><i></i><i></i></div><div><small>Contacted</small><i></i><i class="mv"></i></div><div><small>Won</small><i class="ok"></i></div></div></div></div>
+    </div>
+    <div class="mf" data-m="4" data-s="Websites &amp; end-to-end SaaS" style="--bg:linear-gradient(135deg,#6A0907,#C9110F 55%,#FE6A2B)">
+      <div class="mf-txt"><span class="mf-k">05 · Experiential · 2/2</span><h3>End-to-end<br>SaaS &amp; web</h3>
+        <p>Website development and complete SaaS products — design, build, hosting and support, from idea to launch.</p>
+        <ul><li>Web development</li><li>SaaS products</li><li>Cloud &amp; support</li></ul></div>
+      <div class="mf-vis"><div class="ui ui-saas"><div class="ui-top"><i></i><i></i><i></i><b>app.yourbrand.com</b></div>
+        <div class="ui-stack"><span>Design</span><span>Build</span><span>Launch</span><span>Scale</span></div>
+        <div class="ui-mods"><em>Auth</em><em>Billing</em><em>Analytics</em><em>API</em></div></div></div>
+    </div>
+  </template>
+</section>
+
+<!-- ===== 03 · leadership ===== -->
+<section class="sec" id="leadership">
+  <div class="sec-head">
+    <span class="over js-rev">Operating leadership</span>
+    <h2><span class="ln"><span>The people behind</span></span><span class="ln"><span>the engine</span></span></h2>
+    <p class="sec-lede js-rev">Pick a name — the roster swings aside to show who actually owns that part of the work.</p>
+  </div>
+
+  <div class="lead-stage" id="leadStage">
+      <article class="lead-detail" data-i="0" style="--c:#FD6508;--wash:rgba(253,101,8,.16)">
+        <span class="who">Chairman</span>
+        <h3>Narinder Singh Manral</h3>
+        <p>Chairman of TDM Group.</p>
+      </article>
+      <article class="lead-detail" data-i="1" style="--c:#FE9D01;--wash:rgba(254,157,1,.16)">
+        <span class="who">Co-Founder &amp; Managing Director</span>
+        <h3>Pooja Singh</h3>
+        <p>Co-Founder and Managing Director of TDM Group.</p>
+      </article>
+      <article class="lead-detail" data-i="2" style="--c:#54C4E9;--wash:rgba(84,196,233,.16)">
+        <span class="who">Co-Founder &amp; Managing Director</span>
+        <h3>Deepa Negi</h3>
+        <p>Co-Founder and Managing Director of TDM Group.</p>
+      </article>
+      <article class="lead-detail" data-i="3" style="--c:#FE1616;--wash:rgba(254,22,22,.16)">
+        <span class="who">Co-Founder &amp; Managing Director</span>
+        <h3>Tulsi Negi</h3>
+        <p>Co-Founder and Managing Director of TDM Group.</p>
+      </article>
+    <button class="lead-close" id="leadClose" type="button"><span class="roll-up">Back</span></button>
+    <div class="lead-front" id="leadFront">
+      <div class="lead-modes" id="leadModes">
+        <button class="mode" type="button" data-m="list"    aria-selected="true">List</button>
+        <!-- other roster views switched off for now — list view only
+        <button class="mode" type="button" data-m="gallery" aria-selected="false">Gallery</button>
+        <button class="mode" type="button" data-m="loop"    aria-selected="false">Loop</button>
+        <button class="mode" type="button" data-m="spiral"  aria-selected="false">Spiral</button>
+        -->
+      </div>
+      <figure class="lead-preview" id="leadPreview" aria-hidden="true"><canvas></canvas></figure>
+      <div class="lead-field" id="leadField"></div>
+      <div class="lead-show" id="leadShow" aria-live="polite">
+        <div class="ls-stage">
+          <div class="ls-card"><canvas></canvas><span class="ls-glare"></span><span class="ls-frame"></span><span class="ls-idx">01 / 04</span></div>
+          <div class="ls-base"></div>
+        </div>
+        <div class="ls-role"><b>Chairman</b><small>Narinder Singh Manral</small></div>
+      </div>
+      <ul class="lead-list">
+        <li><button class="lead-item" data-i="0" style="--c:#FD6508" type="button">
+          <span class="lead-name"><span class="roll-up">Narinder Singh Manral</span></span>
+          <span class="lead-role">Chairman</span>
+        </button></li>
+        <li><button class="lead-item" data-i="1" style="--c:#FE9D01" type="button">
+          <span class="lead-name"><span class="roll-up">Pooja Singh</span></span>
+          <span class="lead-role">Co-Founder &amp; Managing Director</span>
+        </button></li>
+        <li><button class="lead-item" data-i="2" style="--c:#54C4E9" type="button">
+          <span class="lead-name"><span class="roll-up">Deepa Negi</span></span>
+          <span class="lead-role">Co-Founder &amp; Managing Director</span>
+        </button></li>
+        <li><button class="lead-item" data-i="3" style="--c:#FE1616" type="button">
+          <span class="lead-name"><span class="roll-up">Tulsi Negi</span></span>
+          <span class="lead-role">Co-Founder &amp; Managing Director</span>
+        </button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 · partners ===== -->
+<section class="sec" id="clients">
+  <div class="sec-head">
+    <span class="over js-rev">Operating partners</span>
+    <h2><span class="ln"><span>Trusted by</span></span><span class="ln"><span>category leaders</span></span></h2>
+  </div>
+
+  <div class="cube-marquee" id="cubeMarquee">
+    <div class="cm-row"><div class="track" data-dir="-1"></div></div>
+    <div class="cm-row"><div class="track" data-dir="1"></div></div>
+  </div>
+
+  <div class="stat-cubes" id="statCubes">
+    <div class="cube-slot">
+      <div class="cube" style="--c:#FD6508">
+        <div class="face fr"><span class="cube-num" data-to="129" data-suffix="+">0</span><span class="cube-lab">Brands scaled</span></div>
+        <div class="face bk">TDM</div><div class="face ri">TDM</div><div class="face le">TDM</div>
+        <div class="face tp">TDM</div><div class="face bm">TDM</div>
+      </div>
+    </div>
+    <div class="cube-slot">
+      <div class="cube" style="--c:#FE9D01">
+        <div class="face fr"><span class="cube-num" data-to="142.8" data-dec="1" data-prefix="$" data-suffix="M">0</span><span class="cube-lab">Pipeline attributed</span></div>
+        <div class="face bk">TDM</div><div class="face ri">TDM</div><div class="face le">TDM</div>
+        <div class="face tp">TDM</div><div class="face bm">TDM</div>
+      </div>
+    </div>
+    <div class="cube-slot">
+      <div class="cube" style="--c:#54C4E9">
+        <div class="face fr"><span class="cube-num" data-to="4.9" data-dec="1" data-suffix="/5">0</span><span class="cube-lab">Client rating</span></div>
+        <div class="face bk">TDM</div><div class="face ri">TDM</div><div class="face le">TDM</div>
+        <div class="face tp">TDM</div><div class="face bm">TDM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 · featured work — what we delivered (js/sections/featured.js) ===== -->
+<section class="sec feat" id="work">
+  <div class="sec-top">
+    <div class="sec-head">
+      <span class="over js-rev">Featured work</span>
+      <h2><span class="ln"><span>What we delivered,</span></span><span class="ln"><span>on the ground</span></span></h2>
+      <p class="sec-lede js-rev">Retail branding, merchandise, launches, activations and events we have planned and run for our clients. Each cube holds the photos from one project — pick one to see it large.</p>
+    </div>
+    <div class="fw-filter" id="fwFilter"></div>
+  </div>
+  <div class="fw-grid" id="fwGrid"></div>
+
+  <!-- edit projects here — PLACEHOLDER titles/text: replace with your real work.
+       data-folder = the category's photo folder: put up to 4 photos in it named 1, 2, 3, 4 (.jpg / .jpeg / .png / .webp)
+                     — they go on the cube's 4 sides and in the large view
+       <b> = title, <span> = description shown when the cube is opened -->
+  <ul id="fwData" hidden>
+    <li data-type="Retail branding" data-c="#E40000" data-folder="assets/img/work/retail-branding" data-count="76" data-tags="Signage,Displays,Install"><b>Retail branding</b><span>Shop signage, in-store displays and branding — designed, produced and installed across outlets.</span></li>
+    <li data-type="Experiential"    data-c="#004B93" data-folder="assets/img/work/experiential"                    data-tags="Activation,Sampling"><b>Experiential</b><span>On-ground activations and brand moments that put the product in people’s hands.</span></li>
+    <li data-type="Merchandise"     data-c="#D9475B" data-folder="assets/img/work/merchandise"     data-count="30" data-tags="Apparel,Gifts,Kits"><b>Merchandise</b><span>Branded apparel, corporate gifts and welcome kits — sourced, branded and delivered.</span></li>
+    <li data-type="Events"          data-c="#3FA535" data-folder="assets/img/work/events"          data-count="18" data-tags="Venue,Stage,Production"><b>Events</b><span>Launches, brand events and shows — venue, stage, production and on-ground team.</span></li>
+    <li data-type="MICE"            data-c="#2E8B3E" data-folder="assets/img/work/mice"                            data-tags="Conference,Travel"><b>MICE</b><span>Meetings, incentives, conferences and exhibitions, handled end to end.</span></li>
+    <li data-type="Digital"         data-c="#1E9BD7" data-folder="assets/img/work/digital"                         data-tags="Website,Social"><b>Digital</b><span>Websites, social media and campaigns that bring people to the brand.</span></li>
+  </ul>
+</section>
+
+<!-- ===== 06 · testimonials — TDM across India (js/sections/testimonials.js) ===== -->
+<section class="sec mag" id="testimonials">
+  <div class="sec-head">
+    <span class="over js-rev">Testimonials · pan-India</span>
+    <h2><span class="ln"><span>One magnetic field,</span></span><span class="ln"><span><em>every city</em> in India</span></span></h2>
+    <p class="sec-lede js-rev">The world turns, India comes into focus, and our clients speak up city by city — from our Noida HQ out to every corner of the country.</p>
+  </div>
+  <div class="mag-stage" id="magStage">
+    <canvas id="magCv" aria-hidden="true"></canvas>
+    <div class="mag-cards"><article class="mpop" id="magCard" aria-live="polite"></article></div>
+  </div>
+  <div class="mag-bar">
+    <div class="mag-cities" id="magCities"></div>
+    <div class="mag-ctrl"><button type="button" id="magPrev" aria-label="Previous testimonial">←</button><small id="magNum">01 / 08</small><button type="button" id="magNext" aria-label="Next testimonial">→</button></div>
+  </div>
+  <!-- edit testimonials here: data-city / data-lat / data-lng = where it pops out on the globe -->
+  <ul id="magData" hidden>
+    <li data-city="Delhi" data-lat="28.61" data-lng="77.21" data-c="#FE1616" data-i="LH" data-who="Lena Holm" data-role="VP Growth · Fjörd">“First agency that showed us what actually happened, not what they hoped.”</li>
+    <li data-city="Lucknow" data-lat="26.85" data-lng="80.95" data-c="#FD6508" data-i="MK" data-who="Meera Kapoor" data-role="CMO · Novapparel">“Our store branding went live in 11 cities in one week, and footfall moved the same month.”</li>
+    <li data-city="Jaipur" data-lat="26.91" data-lng="75.79" data-c="#FE9D01" data-i="KM" data-who="Karan Mehta" data-role="Director · Pulse Fitness">“The team treats our budget like it is their own money.”</li>
+    <li data-city="Kolkata" data-lat="22.57" data-lng="88.36" data-c="#C9110F" data-i="PM" data-who="Priya Menon" data-role="COO · Meridian Co">“The mall pop-up was filmed more than our TV ad. People queued for it.”</li>
+    <li data-city="Mumbai" data-lat="19.08" data-lng="72.88" data-c="#2FA9D6" data-i="TB" data-who="Tom Becker" data-role="CEO · Axiom Labs">“Store branding, merchandise and digital, all on one plan. Finally.”</li>
+    <li data-city="Hyderabad" data-lat="17.39" data-lng="78.49" data-c="#FD6508" data-i="SI" data-who="Sana Iqbal" data-role="Growth Lead · Helix Health">“ROAS went from 1.9x to 4.1x in two quarters.”</li>
+    <li data-city="Bengaluru" data-lat="12.97" data-lng="77.59" data-c="#2FA9D6" data-i="AS" data-who="Arjun Sethi" data-role="Founder · Kaddence Audio">“The website they built paid for the whole retainer in a quarter.”</li>
+    <li data-city="Chennai" data-lat="13.08" data-lng="80.27" data-c="#FE9D01" data-i="RN" data-who="Rahul Nair" data-role="Head of Marketing · Volta">“Our dealer summit ran to the minute — 900 guests, zero drama.”</li>
+  </ul>
+</section>
+<!-- ===== 07 · contact (teaser — the full form lives on contact.html) ===== -->
+<section class="sec" id="contact">
+  <div class="cx">
+    <div class="cx-l">
+      <div class="sec-head">
+        <span class="over js-rev">Start a conversation</span>
+        <h2><span class="ln"><span>Tell us what</span></span><span class="ln"><span>you need moved</span></span></h2>
+        <p class="sec-lede js-rev">Send the messy version — budgets, timelines, whatever is already running. We come back within one working day with who should be in the room.</p>
+      </div>
+      <div class="cx-cta">
+        <a class="btn btn-primary cx-magnet" href="contact.html">Open the contact page →</a>
+        <a class="btn btn-ghost cx-magnet" href="tel:+911244567890">+91 124 456 7890</a>
+      </div>
+    </div>
+    <a class="cx-stage" href="contact.html" aria-label="Go to the contact page">
+      <div class="cx-scene" id="cxScene">
+        <div class="cx-card cx-c1" style="--c:#FE1616;--z:-60px"><span class="cx-ico"><svg viewBox="0 0 48 48"><rect x="6" y="11" width="36" height="26" rx="3"/><path d="M6 13l18 13 18-13"/></svg></span><b>Email</b><small>hello@tdmnetworks.com</small></div>
+        <div class="cx-card cx-c2" style="--c:#FD6508;--z:40px"><span class="cx-ico"><svg viewBox="0 0 48 48"><path d="M14 6l6 10-4 4c2 5 6 9 11 11l4-4 10 6-3 7C24 40 8 24 7 9z"/></svg></span><b>Call</b><small>10:00–19:00 IST</small></div>
+        <div class="cx-card cx-c3" style="--c:#FE9D01;--z:140px"><span class="cx-ico"><svg viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z"/><path d="M16 22h16M16 29h16M16 36h10"/></svg></span><b>Send a brief</b><small>Reply in &lt; 1 day</small></div>
+        <svg class="cx-plane" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 30L60 6 44 58 32 38z" fill="#FD6508"/><path d="M32 38L60 6 26 34z" fill="#C9110F"/><path d="M32 38l-4 14 8-10z" fill="#FE9D01"/></svg>
+      </div>
+      <span class="cx-hint">Tap to open ↗</span>
+    </a>
+  </div>
+</section>
+    </main>
+  </div>
+
+  <!-- libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/CustomEase.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/SplitText.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js"></script>
+
+  <!-- shared shell: layout.js must come first -->
+  <script src="js/components/layout.js"></script>
+  <script src="js/components/logo-mark.js"></script>
+  <script src="js/components/menu.js"></script>
+  <script src="js/components/menu-wall.js"></script>
+  <script src="js/components/menu-services.js"></script>
+  <script src="js/components/sound.js"></script>
+  <script src="js/components/cube-intro.js"></script>
+  <script src="js/core/scroll-reveal.js"></script>
+  <script src="js/core/page-chrome.js"></script>
+
+  <!-- this page -->
+  <script src="js/data/land-dots.js"></script>
+  <script src="js/core/visitor-location.js"></script>
+  <script src="js/sections/hero-globe.js"></script>
+  <script src="js/sections/hero-words.js"></script>
+  <script src="js/sections/modules.js"></script>
+  <script src="js/sections/leadership.js"></script>
+  <script src="js/sections/partners.js"></script>
+  <script src="js/sections/featured.js"></script>
+  <script src="js/sections/testimonials.js"></script>
+  <script src="js/sections/contact-form.js"></script>
+  <script src="js/components/loader.js"></script>
+</body>
+</html>

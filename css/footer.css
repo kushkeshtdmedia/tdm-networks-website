@@ -1,0 +1,26 @@
+/* ticker + footer */
+/* ============ 03 footer ============ */
+.ticker{overflow:hidden;border-top:1px solid rgba(253,101,8,.16);border-bottom:1px solid rgba(253,101,8,.16);background:rgba(253,101,8,.05);padding:13px 0}
+.ticker .track{gap:0}
+.ticker i{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4A3A2E;padding:0 26px;white-space:nowrap}
+.ticker i b{color:var(--orange);font-weight:500}
+#site-footer{position:relative;background:#F4EDE4}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:clamp(26px,4vw,56px);padding:clamp(52px,6vw,84px) clamp(20px,4vw,56px)}
+.fcol h4{margin:0 0 20px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8C7A6B;font-weight:400}
+.fcol ul{margin:0;padding:0;list-style:none;display:grid;gap:13px}
+.fcol a{font-size:14.5px;color:#4A3A2E;transition:color .2s}
+.fcol a:hover{color:var(--orange)}
+.fblurb{max-width:34ch;font-size:14.5px;line-height:1.65;color:#6B5A4C;margin:16px 0 0}
+.flogo{height:40px;width:auto}
+.fnode{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#4A3A2E}
+.fnode i{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:0 0 auto;animation:ping 2.6s ease-in-out infinite}
+.fnode:nth-child(2) i{animation-delay:.4s}.fnode:nth-child(3) i{animation-delay:.8s}
+.fnode:nth-child(4) i{animation-delay:1.2s}.fnode:nth-child(5) i{animation-delay:1.6s}
+@keyframes ping{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(253,101,8,.45)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(253,101,8,0)}}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px clamp(20px,4vw,56px);border-top:1px solid rgba(29,19,12,.08);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8C7A6B}
+.fbar b{color:var(--orange);font-weight:500}
+.totop{margin-left:auto;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:6px;padding:11px 20px;color:var(--paper);cursor:pointer;background:none;font:inherit;transition:border-color .2s,transform .2s}
+.totop:hover{border-color:var(--orange);transform:translateY(-2px)}
+
+@media (max-width:900px){.fcols{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fcols{grid-template-columns:1fr}}

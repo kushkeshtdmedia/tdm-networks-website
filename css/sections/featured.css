@@ -1,0 +1,85 @@
+/* ==========================================================================
+   featured.css — "Featured work": every project is a 3D photo cube held up
+   on a display stand. The cube's four sides hold that event's photos and
+   turn one by one; the top carries the client logo. Click to open it large.
+   ========================================================================== */
+.feat .sec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.fw-filter{display:flex;flex-wrap:wrap;gap:8px}
+.fw-filter button{all:unset;cursor:pointer;padding:9px 15px;border-radius:30px;border:1px solid var(--edge);background:#fff;
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:background .25s,color .25s,border-color .25s}
+.fw-filter button:hover{border-color:var(--paper);color:var(--paper)}
+.fw-filter button.on{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+
+.fw-grid{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(40px,5vw,72px) clamp(20px,3vw,44px)}
+.fw-item{--c:#FD6508;--s:clamp(150px,14vw,210px);display:flex;flex-direction:column;align-items:center;cursor:pointer;outline:none}
+.fw-item.is-hidden{display:none}
+
+/* ---- the cube ---- */
+.fw-stage{position:relative;width:100%;height:calc(var(--s) * 1.62);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;perspective:1100px;perspective-origin:50% 20%}
+.fw-float{position:absolute;left:50%;top:calc(var(--s) * .12);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);transform-style:preserve-3d}
+.fw-cube{position:absolute;inset:0;transform-style:preserve-3d}
+.fc{position:absolute;inset:0;border-radius:6px;background:var(--ph) center/cover no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -40px 60px rgba(0,0,0,.12)}
+.fc.f{transform:translateZ(calc(var(--s) / 2))}
+.fc.r{transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.fc.k{transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.fc.l{transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.fc.t{transform:rotateX(90deg) translateZ(calc(var(--s) / 2));background:#fff;display:grid;place-items:center}
+.fc.t img{width:72%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.fc.b{transform:rotateX(-90deg) translateZ(calc(var(--s) / 2));background:var(--c)}
+/* no photo yet → brand-colour face with the work type */
+.fc.noimg{background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c) 80%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000))}
+.fc.noimg::after{content:attr(data-type);position:absolute;left:10%;right:10%;bottom:10%;font-family:Archivo,var(--f-body);font-weight:900;text-transform:uppercase;
+  font-size:calc(var(--s) * .11);line-height:.95;overflow-wrap:anywhere;letter-spacing:-.03em;color:rgba(255,255,255,.85)}
+.fc .fc-n{position:absolute;right:10px;top:10px;padding:3px 8px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em}
+
+/* ---- the stand that holds it ---- */
+.fw-beam{width:calc(var(--s) * .9);height:calc(var(--s) * .1);border-radius:50%;margin-bottom:-6px;opacity:.55;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 60%,transparent),transparent);filter:blur(4px)}
+.fw-stand{position:relative;width:calc(var(--s) * .78);height:calc(var(--s) * .2)}
+.fw-stand::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--s) * .14);border-radius:50%;
+  background:radial-gradient(ellipse at 50% 40%,#fff,color-mix(in srgb,var(--c) 25%,#F1E4D4));border:2px solid var(--c);z-index:1}
+.fw-stand::after{content:"";position:absolute;left:0;right:0;top:calc(var(--s) * .07);bottom:0;border-radius:0 0 50% 50% / 0 0 40% 40%;
+  background:linear-gradient(90deg,#C9B6A1,#FBF4EA 38%,#D9C7B2 70%,#B9A38C)}
+.fw-shadow{width:calc(var(--s) * 1.05);height:16px;margin-top:-4px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,35,10,.3),transparent)}
+
+/* ---- caption ---- */
+.fw-cap{margin-top:16px;display:flex;align-items:center;gap:14px;max-width:340px}
+.fw-logo{flex:none;width:64px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 6px 14px rgba(70,35,10,.18)}
+.fw-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.fw-cap small{display:block;font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.fw-cap h3{margin:5px 0 0;font-family:var(--f-display);font-weight:900;font-size:clamp(18px,1.5vw,22px);line-height:1.15;letter-spacing:-.01em;color:var(--paper)}
+.fw-item:hover h3,.fw-item:focus-visible h3{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:4px}
+
+/* ---------- lightbox ---------- */
+.fw-box{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:clamp(14px,4vw,48px);background:rgba(20,11,5,.72);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;perspective:1400px}
+.fw-box.open{opacity:1;visibility:visible}
+.fw-panel{--c:#FD6508;position:relative;width:min(1080px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:1.5fr 1fr;border-radius:20px;background:var(--ink);
+  box-shadow:0 60px 120px -40px rgba(0,0,0,.7)}
+.fw-media{display:flex;flex-direction:column}
+.fw-big{position:relative;flex:1;min-height:clamp(240px,48vh,520px);background:var(--ph) center/cover no-repeat}
+.fw-big.noimg{background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 55%,#000))}
+.fw-thumbs{display:flex;gap:8px;padding:10px;background:#fff}
+.fw-thumbs button{all:unset;cursor:pointer;width:64px;aspect-ratio:4/3;border-radius:6px;background:var(--ph) center/cover,var(--c);opacity:.55;transition:opacity .2s}
+.fw-thumbs button.on,.fw-thumbs button:hover{opacity:1;box-shadow:0 0 0 2px var(--c)}
+.fw-info{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:14px}
+.fw-info .fw-logo{width:110px}
+.fw-info small{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--c)}
+.fw-info h3{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(26px,2.6vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--paper)}
+.fw-info p{margin:0;font-size:15px;line-height:1.65;color:#5E4E41}
+.fw-info ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.fw-info li{padding:7px 12px;border-radius:30px;background:#fff;border:1px solid var(--edge);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper)}
+.fw-x{all:unset;cursor:pointer;position:absolute;right:14px;top:14px;z-index:2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--paper);font-size:18px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.fw-nav{display:flex;gap:10px;margin-top:auto}
+.fw-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--edge);background:#fff;font-size:17px}
+.fw-nav button:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+
+@media (max-width:900px){
+  .fw-grid{grid-template-columns:repeat(2,1fr)}
+  .fw-panel{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .fw-grid{grid-template-columns:1fr}
+  .fw-item{--s:200px}
+}

@@ -1,0 +1,32 @@
+/* ============ 07 contact teaser (home page) — the full form lives on contact.html ============ */
+#contact .cx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cx-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cx-magnet{will-change:transform}
+
+.cx-stage{position:relative;display:block;height:clamp(360px,36vw,480px);perspective:1200px;cursor:pointer;
+  border-radius:30px;background:radial-gradient(70% 70% at 50% 50%,#FFFDF9 0%,#F7EEE2 60%,#EFE2D2 100%);
+  box-shadow:inset 0 0 0 1px rgba(253,101,8,.12)}
+.cx-scene{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cx-card{--c:#FD6508;position:absolute;left:50%;top:50%;width:230px;margin:-80px 0 0 -115px;padding:20px;border-radius:20px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(29,19,12,.06);box-shadow:6px 6px 0 var(--c),0 30px 60px -30px rgba(70,35,10,.55);
+  display:grid;gap:6px;transform:translateZ(var(--z));transform-style:preserve-3d;will-change:transform}
+.cx-c1{left:30%;top:30%}
+.cx-c2{left:68%;top:46%}
+.cx-c3{left:36%;top:72%}
+.cx-card b{font-family:var(--f-display);font-weight:900;font-size:24px;letter-spacing:-.02em;transform:translateZ(20px)}
+.cx-card small{font-size:13.5px;color:#6B5A4C;transform:translateZ(10px)}
+.cx-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--c);box-shadow:0 12px 24px -10px var(--c);transform:translateZ(30px)}
+.cx-ico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cx-plane{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;transform:translateZ(220px);filter:drop-shadow(0 14px 14px rgba(70,35,10,.3));pointer-events:none}
+.cx-hint{position:absolute;right:20px;bottom:16px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cx-stage:hover .cx-hint{color:var(--orange)}
+
+@media (max-width:900px){
+  #contact .cx{grid-template-columns:1fr}
+  .cx-card{width:190px;margin:-70px 0 0 -95px}
+}
+@media (max-width:480px){
+  .cx-stage{height:330px;overflow:hidden}
+  .cx-card{width:158px;margin:-62px 0 0 -79px;padding:14px;border-radius:16px}
+  .cx-card b{font-size:22px}
+}
