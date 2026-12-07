@@ -7,8 +7,8 @@
 
   /* ---------- 02 · client logo marquee ----------
      Each client = its logo as a 3D plaque (the logo image stacked in layers
-     behind itself = real depth; with transparent PNG logos the depth follows
-     the logo's own shape) + the company name in its brand colour.
+     behind itself = real depth). Hover / tap: the row stops and the card
+     flips to show the logo flat and clear, with a small plain name.
      [name, sector, logo file, brand colour] */
     var CLIENTS = [
     ['Pepsi',                 'FMCG',            'assets/img/clients/01_Pepsi.png',                '#004B93'],
@@ -48,9 +48,10 @@
     for (var d = DEPTH; d >= 1; d--) {
       layers += '<img class="pl-d" src="' + x[2] + '" alt="" aria-hidden="true" style="transform:translateZ(' + (-d * 1.8) + 'px)">';
     }
+    // front = the 3D logo plaque; back = the same logo shown flat and clear, with a small plain name
     return '<div class="plogo" tabindex="0" data-b="' + CLIENTS.indexOf(x) + '" style="--c:' + x[3] + '" aria-label="' + x[0] + ', ' + x[1] + '">' +
-      '<div class="pl-3d">' + layers + '<img class="pl-f" src="' + x[2] + '" alt="' + x[0] + ' logo"><span class="pl-glare"></span></div>' +
-      '<div class="pl-name"><b>' + x[0] + '</b><small>' + x[1] + '</small></div></div>';
+      '<div class="pl-card"><div class="pl-3d">' + layers + '<img class="pl-f" src="' + x[2] + '" alt="' + x[0] + ' logo"><span class="pl-glare"></span></div>' +
+      '<div class="pl-back"><b>' + x[0] + '</b></div></div></div>';
   }
   var marquee = document.getElementById('cubeMarquee');
   var introOn = !!marquee && !reduce && hasST;       // the cube earth plays first, then the marquee starts
@@ -71,18 +72,25 @@
       rowEl.addEventListener('pointerleave', function () { gsap.to(slide, { timeScale: 1, duration: .9, ease: 'power2.in', overwrite: true }); });
     }
     tr.querySelectorAll('.plogo').forEach(function (el, i) {
-      var p3 = el.querySelector('.pl-3d');
-      gsap.set(p3, { rotationX: -10, rotationY: -26 });
-      var sway = reduce ? null : gsap.to(p3, { rotationY: 26, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -(i % 6) * .55 });
+      var card = el.querySelector('.pl-card'), p3 = el.querySelector('.pl-3d');
+      gsap.set(card, { rotationX: -10, rotationY: -26 });
+      var sway = reduce ? null : gsap.to(card, { rotationY: 26, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: -(i % 6) * .55 });
+      var flipped = false;
+      // hover / tap: the row stops and the card turns over to show the logo big and clear
       function enter() {
+        if (flipped) return; flipped = true;
         if (sway) sway.pause();
-        gsap.to(p3, { rotationY: 0, rotationX: 0, z: 70, scale: 1.12, duration: .6, ease: 'back.out(1.6)', overwrite: true });
+        if (slide) gsap.to(slide, { timeScale: 0, duration: .3, ease: 'power2.out', overwrite: true });
+        gsap.to(card, { rotationY: 180, rotationX: 0, z: 60, scale: 1.14, duration: .8, ease: 'back.out(1.4)', overwrite: true });
       }
       function leave() {
-        gsap.to(p3, { z: 0, scale: 1, rotationX: -10, duration: .5, ease: 'power2.inOut', overwrite: true,
+        if (!flipped) return; flipped = false;
+        gsap.to(card, { rotationY: -26, rotationX: -10, z: 0, scale: 1, duration: .7, ease: 'power2.inOut', overwrite: true,
           onComplete: function () { if (sway) sway.invalidate().restart(true); } });
       }
-      el.addEventListener('pointerenter', enter); el.addEventListener('pointerleave', leave);
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') enter(); });
+      el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') leave(); });
+      el.addEventListener('click', function () { flipped ? leave() : enter(); });
       el.addEventListener('focus', enter); el.addEventListener('blur', leave);
     });
   });
@@ -155,7 +163,7 @@
         var plaques = [];
         rowEls[row].querySelectorAll('.pl-3d').forEach(function (el) {
           var r = el.getBoundingClientRect();
-          if (r.right > 0 && r.left < innerWidth && r.width) plaques.push({ r: r, b: +el.parentNode.dataset.b });
+          if (r.right > 0 && r.left < innerWidth && r.width) plaques.push({ r: r, b: +el.closest('.plogo').dataset.b });
         });
         if (!plaques.length) return;
         var per = Math.max(12, Math.floor(mine.length / plaques.length));
