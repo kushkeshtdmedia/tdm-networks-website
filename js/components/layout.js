@@ -5,6 +5,8 @@
 
    Load this FIRST (before the other site scripts) — it injects the markup
    synchronously so the scripts after it can find #menu, #siteNav, etc.
+   The menu shows Home · About us · Services · Our clients · Contact on every
+   screen (items marked m-hide are hidden — see css/menu.css).
    ========================================================================== */
 (function () {
   var MENU = `
@@ -19,20 +21,20 @@
         <li class="menu-anim"><a class="menu-link" href="about.html">
           <span class="mn">02</span><span class="ml"><span class="roll-up">About us</span></span><span class="md">Since 2021 · TD Media</span><span class="ma" aria-hidden="true">↗</span>
         </a></li>
-        <li class="menu-anim"><a class="menu-link" href="#services" data-svc="1">
+        <li class="menu-anim"><a class="menu-link" href="services.html">
           <span class="mn">03</span><span class="ml"><span class="roll-up">Services</span></span><span class="md">Retail branding · MICE · Digital · Merchandise · Experiential</span><span class="ma" aria-hidden="true">↗</span>
         </a>
           <div class="menu-sub"><a href="#services" data-svc="1" data-pick="0">Merchandise</a><a href="#services" data-svc="1" data-pick="1">Retail Branding</a><a href="#services" data-svc="1" data-pick="2">Experiential</a><span class="msub-dd"><a href="digital-marketing.html" class="msub-dd-btn" data-go="1" aria-haspopup="true">Digital Marketing <i aria-hidden="true">▾</i></a><span class="msub-dd-list" role="menu"><a href="digital-marketing.html#social-media-marketing" data-go="1">Social Media Marketing</a><a href="digital-marketing.html#seo" data-go="1">Search Engine Optimization (SEO)</a><a href="digital-marketing.html#paid-advertising" data-go="1">Paid Advertising (Performance Marketing)</a><a href="digital-marketing.html#content-marketing" data-go="1">Content Marketing</a><a href="digital-marketing.html#email-marketing" data-go="1">Email Marketing</a><a href="digital-marketing.html#graphic-design-video-editing" data-go="1">Graphics Designing and Video Editing</a><a href="digital-marketing.html#website-design-development" data-go="1">Website Design and Development</a><a href="digital-marketing.html#influencer-marketing" data-go="1">Influencer Marketing</a><a href="digital-marketing.html#online-reputation-management" data-go="1">Online Reputation Management (ORM)</a></span></span><a href="#services" data-svc="1" data-pick="4">MICE</a></div></li>
-        <li class="menu-anim"><a class="menu-link" href="index.html#modules">
+        <li class="menu-anim m-hide"><a class="menu-link" href="index.html#modules">
           <span class="mn">04</span><span class="ml"><span class="roll-up">Our modules</span></span><span class="md">Five modules, one board</span><span class="ma" aria-hidden="true">↗</span>
         </a></li>
-        <li class="menu-anim"><a class="menu-link" href="index.html#leadership">
+        <li class="menu-anim m-hide"><a class="menu-link" href="index.html#leadership">
           <span class="mn">05</span><span class="ml"><span class="roll-up">Leadership</span></span><span class="md">The people behind it</span><span class="ma" aria-hidden="true">↗</span>
         </a></li>
         <li class="menu-anim"><a class="menu-link" href="index.html#clients">
-          <span class="mn">06</span><span class="ml"><span class="roll-up">Partners</span></span><span class="md">Brands we’ve scaled</span><span class="ma" aria-hidden="true">↗</span>
+          <span class="mn">06</span><span class="ml"><span class="roll-up">Our clients</span></span><span class="md">Brands we’ve scaled</span><span class="ma" aria-hidden="true">↗</span>
         </a></li>
-        <li class="menu-anim"><a class="menu-link" href="index.html#testimonials">
+        <li class="menu-anim m-hide"><a class="menu-link" href="index.html#testimonials">
           <span class="mn">07</span><span class="ml"><span class="roll-up">Testimonials</span></span><span class="md">Inside the TDM field</span><span class="ma" aria-hidden="true">↗</span>
         </a></li>
         <li class="menu-anim"><a class="menu-link" href="contact.html">
@@ -66,7 +68,7 @@
       <a class="menu-link" href="about.html"><span class="roll-up">About us</span></a>
       <a class="menu-link" href="index.html#what-we-do"><span class="roll-up">What we do</span></a>
       <a class="menu-link" href="index.html#leadership"><span class="roll-up">Leadership</span></a>
-      <a class="menu-link" href="index.html#clients"><span class="roll-up">Partners</span></a>
+      <a class="menu-link" href="index.html#clients"><span class="roll-up">Our clients</span></a>
       <a class="menu-link" href="contact.html"><span class="roll-up">Contact</span></a>
       <a class="menu-cta" href="contact.html"><span class="roll-up">Start a project →</span></a>
     </div>
@@ -141,7 +143,7 @@
     <div class="wall-dock svc-dock">
       <button class="wall-back" type="button" id="svcBack">← Menu</button>
       <a class="menu-link" href="index.html#what-we-do"><span class="roll-up">What we do</span></a>
-      <a class="menu-link" href="index.html#clients"><span class="roll-up">Partners</span></a>
+      <a class="menu-link" href="index.html#clients"><span class="roll-up">Our clients</span></a>
       <a class="menu-link" href="contact.html"><span class="roll-up">Contact</span></a>
       <a class="menu-cta" href="contact.html"><span class="roll-up">Brief us →</span></a>
     </div>

@@ -1,0 +1,63 @@
+/* ==========================================================================
+   services.css — Services page (uses digital.css for hero, tiles, cards, end)
+   · five service rows: a spinning 3D cube + orbit rings beside a card
+   ========================================================================== */
+.sv-tiles{grid-template-columns:repeat(5,1fr)}
+.sv-tiles .dm-tile{grid-template-columns:1fr;justify-items:start;gap:12px;padding:22px 18px}
+.sv-tiles .dm-tile i{position:absolute;right:18px;bottom:18px}
+.sv-tiles .dm-tile b{padding-right:24px}
+
+.sv-row{--c:#FD6508;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(24px,5vw,80px);
+  max-width:1240px;margin:0 auto;padding:clamp(60px,9vw,120px) clamp(20px,4vw,56px);scroll-margin-top:70px}
+.sv-row.sv-rev .sv-vis{order:2}
+
+/* the card */
+.sv-card{--c:inherit;position:relative;padding:clamp(24px,3vw,40px);border-radius:24px;background:rgba(255,255,255,.88);
+  border:1px solid rgba(29,19,12,.08);box-shadow:0 40px 80px -50px rgba(60,30,10,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transform-style:preserve-3d;will-change:transform}
+.sv-card::before{content:"";position:absolute;left:0;top:24px;bottom:24px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.sv-card .dm-ico{background:var(--c);box-shadow:0 14px 28px -12px var(--c)}
+.sv-card .dm-ico svg{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sv-card .dm-tag{color:var(--c)}
+.sv-card .dm-list li::before{background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c)}
+.sv-cta{margin-top:24px}
+
+/* the 3D cube */
+.sv-vis{position:relative;height:clamp(260px,32vw,420px);display:grid;place-items:center;perspective:1000px}
+.sv-cube{--s:clamp(130px,14vw,190px);position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;animation:svSpin 14s linear infinite}
+.sv-cube i{position:absolute;inset:0;display:grid;place-items:center;border-radius:22px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 88%,#fff),var(--c));border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 0 40px rgba(255,255,255,.18);backface-visibility:hidden}
+.sv-cube i svg{width:46%;height:46%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sv-cube i b{font-family:var(--f-display);font-weight:900;font-size:calc(var(--s) * .38);color:#fff;letter-spacing:-.04em}
+.sv-cube .f1{transform:translateZ(calc(var(--s)/2))}
+.sv-cube .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.sv-cube .f3{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.sv-cube .f4{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.sv-cube .f5{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background:color-mix(in srgb,var(--c) 70%,#fff)}
+.sv-cube .f6{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:color-mix(in srgb,var(--c) 70%,#000)}
+.sv-ring{position:absolute;left:50%;top:50%;width:calc(var(--s,180px) * 2.1);height:calc(var(--s,180px) * 2.1);margin:calc(var(--s,180px) * -1.05) 0 0 calc(var(--s,180px) * -1.05);
+  border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);transform:rotateX(72deg);animation:svRing 10s linear infinite;pointer-events:none}
+.sv-ring::after{content:"";position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 18px var(--c)}
+.sv-ring.r2{width:calc(var(--s,180px) * 2.7);height:calc(var(--s,180px) * 2.7);margin:calc(var(--s,180px) * -1.35) 0 0 calc(var(--s,180px) * -1.35);transform:rotateX(72deg) rotateY(24deg);animation-duration:16s;animation-direction:reverse;opacity:.6}
+.sv-vis{--s:clamp(130px,14vw,190px)}
+.sv-vis::after{content:"";position:absolute;left:50%;bottom:6%;width:60%;height:24px;margin-left:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,10,.28),transparent);filter:blur(4px);animation:svShadow 4s ease-in-out infinite}
+.sv-vis .sv-cube{animation:svSpin 14s linear infinite,svFloat 4s ease-in-out infinite}
+@keyframes svSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+@keyframes svFloat{0%,100%{translate:0 -10px}50%{translate:0 10px}}
+@keyframes svShadow{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1);opacity:1}}
+@keyframes svRing{from{rotate:0deg}to{rotate:360deg}}
+
+@media (max-width:1100px){ .sv-tiles{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:860px){
+  .sv-row{grid-template-columns:1fr;gap:10px;padding:56px 18px}
+  .sv-row.sv-rev .sv-vis{order:0}
+  .sv-vis{height:250px;--s:120px}
+  .sv-cube{--s:120px}
+}
+@media (max-width:600px){
+  .sv-tiles{grid-template-columns:1fr 1fr}
+  .sv-tiles .dm-tile:last-child{grid-column:1 / -1}
+  .sv-card .dm-list{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){ .sv-cube,.sv-ring,.sv-vis::after{animation:none} }

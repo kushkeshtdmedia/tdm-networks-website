@@ -147,6 +147,18 @@
 .dm-end-h{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(42px,6.4vw,96px);line-height:1;letter-spacing:-.03em;max-width:13ch}
 .dm-end-h em{font-style:italic;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dm-end p{margin:20px 0 30px;max-width:46ch;font-size:17px;color:#5E4E41}
+/* "Ready to shake hands?" — the words inside the gradient keep their gradient after they are split for the flip-in */
+.dm-end{position:relative;perspective:900px;justify-content:flex-end;padding-bottom:110px}
+.dm-end-k{display:inline-block;margin-bottom:18px;padding:7px 14px;border-radius:30px;background:rgba(255,255,255,.75);border:1px solid var(--edge);
+  font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);animation:dmBob 3.2s ease-in-out infinite}
+.dm-end-h em > *{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.dm-end-h em:has(> *){background:none;-webkit-text-fill-color:initial}
+.dm-end-h em{display:inline-block;animation:dmShake 3.4s ease-in-out infinite;transform-origin:50% 60%}
+.dm-end .btn{animation:dmPulse 2.4s ease-in-out infinite}
+@keyframes dmBob{50%{transform:translateY(-6px) rotateX(18deg)}}
+@keyframes dmShake{0%,62%,100%{transform:none}66%{transform:translateY(-6px) rotate(-2deg)}70%{transform:translateY(5px) rotate(1.5deg)}74%{transform:translateY(-4px) rotate(-1deg)}78%{transform:translateY(2px)}}
+@keyframes dmPulse{0%,100%{box-shadow:0 18px 36px -14px rgba(253,101,8,.7),0 0 0 0 rgba(253,101,8,.45)}50%{box-shadow:0 18px 36px -14px rgba(253,101,8,.7),0 0 0 14px rgba(253,101,8,0)}}
+@media (prefers-reduced-motion:reduce){.dm-end-k,.dm-end-h em,.dm-end .btn{animation:none}}
 
 @media (max-width:1100px){
   .dm-list{grid-template-columns:1fr}

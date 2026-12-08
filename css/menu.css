@@ -74,12 +74,6 @@
 @media (max-width:760px){
   .menu-inner{width:100vw;padding:70px 20px 18px}
   .menu-list{justify-content:flex-start;overflow-y:auto;scrollbar-width:none}
-  .menu-inner .menu-link{padding:9px 0}
-  .menu-sub{padding:6px 0 10px 30px}
-  .menu-sub a{font-size:10px;padding:6px 8px}
-  .menu-inner .menu-cta{min-height:84px;padding:14px 16px}
-  .menu-cta .mc-t{font-size:22px}
-  .menu-bar{font-size:9.5px;padding-top:10px}
   .menu-link .md{display:none}
   .menu-inner .menu-link{grid-template-columns:30px 1fr 20px;font-size:24px}
   .menu-foot{grid-template-columns:1fr}
@@ -233,3 +227,17 @@ body.menu-open .menu{visibility:visible}
 /* page you are on */
 .menu-inner .menu-link.is-current{color:var(--orange)}
 .menu-inner .menu-link.is-current .mn{color:var(--orange)}
+
+/* ============ the menu shows Home · About us · Services · Our clients · Contact (every screen) ============ */
+.menu-list{counter-reset:mi}
+.menu-list li.m-hide{display:none}
+.menu-list li:not(.m-hide){counter-increment:mi}
+.menu-list .mn{font-size:0}
+.menu-list .mn::before{content:"0" counter(mi);font-size:11px}
+@media (max-width:760px){
+  .menu-list{justify-content:center}
+  .menu-inner .menu-link{font-size:30px;padding:12px 0}
+}
+/* Services shows on its own — no sub-links under it for now */
+.menu-list .menu-sub{display:none}
+.menu-inner li:has(.menu-sub) > .menu-link{border-bottom:1px solid rgba(29,19,12,.10)}
