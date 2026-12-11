@@ -7,8 +7,11 @@
    A missing photo shows a brand-colour face instead.
    Photos: put them in a folder per category and set data-folder, e.g.
    data-folder="assets/img/work/events" → events/1.jpg, 2.jpg, 3.jpg, 4.jpg …
-   data-count="18" = how many photos are in the folder (default 4). The cube
-   keeps turning through all of them; the large view shows them all.
+   Two or more folders for one cube: data-folder="assets/img/work/events, assets/img/work/mice"
+   Every photo in the folder is found by itself: numbers may have gaps
+   (deleted photos are simply skipped) and photos past data-count are found
+   too. data-count is only where the search starts to give up (default 4).
+   The cube keeps turning through all of them; the large view shows them all.
    (.jpg, .jpeg, .png or .webp all work — the right one is found by itself).
    ========================================================================== */
 (function () {
@@ -24,9 +27,8 @@
     var d = li.dataset;
     return { title: li.querySelector('b') ? li.querySelector('b').textContent : li.textContent.trim(),
              desc: li.querySelector('span') ? li.querySelector('span').textContent : '',
-             imgs: d.folder
-               ? Array.apply(null, Array(+d.count || 4)).map(function (_, n) { return d.folder.replace(/\/$/, '') + '/' + (n + 1); })
-               : (d.imgs || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+             folder: d.folder || '', count: +d.count || 4,
+             imgs: (d.imgs || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean),
              logo: d.logo, client: d.client, type: d.type, city: d.city, c: d.c || '#FD6508',
              tags: (d.tags || '').split(',').filter(Boolean) };
   });
@@ -49,6 +51,37 @@
     var out = [], left = names.length;
     if (!left) return cb([]);
     names.forEach(function (n, k) { resolve(n, function (ok) { out[k] = ok; if (!--left) cb(out.filter(Boolean)); }); });
+  }
+  // every photo of a folder: 1, 2, 3 … skipping missing numbers; stops after 12 misses in a row past data-count
+  var scans = {};
+  function scanFolder(folder, min, cb) {
+    var sc = scans[folder];
+    if (sc) { if (sc.list) cb(sc.list); else sc.cbs.push(cb); return; }
+    sc = scans[folder] = { list: null, cbs: [cb] };
+    var out = [], n = 0, miss = 0, B = 8, MAX = 600;
+    (function batch() {
+      var start = n + 1, res = [], left = B; n += B;
+      for (var k = 0; k < B; k++) (function (k) {
+        resolve(folder + '/' + (start + k), function (u) {
+          res[k] = u;
+          if (--left) return;
+          res.forEach(function (x) { if (x) { out.push(x); miss = 0; } else miss++; });
+          if (n < MAX && (n < min || miss < 12)) batch();
+          else { sc.list = out; sc.cbs.forEach(function (f) { f(out); }); sc.cbs = []; }
+        });
+      })(k);
+    })();
+  }
+  // several folders (data-folder="a, b") → their photos are mixed in turn: a1, b1, a2, b2 …
+  function photosOf(p, cb) {
+    if (!p.folder) return resolveAll(p.imgs, cb);
+    var fs = p.folder.split(',').map(function (f) { return f.trim().replace(/\/$/, ''); }).filter(Boolean);
+    if (fs.length === 1) return scanFolder(fs[0], p.count, cb);
+    var lists = [], left = fs.length;
+    fs.forEach(function (f, k) { scanFolder(f, p.count, function (l) { lists[k] = l; if (--left) return;
+      var out = [], max = Math.max.apply(null, lists.map(function (x) { return x.length; }));
+      for (var i = 0; i < max; i++) lists.forEach(function (x) { if (x[i]) out.push(x[i]); });
+      cb(out); }); });
   }
   function logoTag(p, alt) {                          // logo hides itself if the file is missing
     return p.logo ? '<img src="' + p.logo + '" alt="' + alt + '" onerror="this.style.display=\'none\'">' : '';
@@ -79,7 +112,7 @@
       f.style.setProperty('--ph', 'url("' + photos[idx] + '")');
       if (photos.length > 1) { n.textContent = (idx + 1) + '/' + photos.length; n.hidden = false; }
     }
-    resolveAll(p.imgs, function (list) {               // fewer than 4 photos? they repeat round the cube
+    photosOf(p, function (list) {                      // fewer than 4 photos? they repeat round the cube
       photos = list;
       faceEls.forEach(function (f, k) { setFace(k, k); });
     });
@@ -171,7 +204,7 @@
     cur = (i + P.length) % P.length; var p = P[cur], my = cur;
     panel.style.setProperty('--c', p.c);
     thumbs.innerHTML = ''; thumbs.style.display = 'none'; photo('');
-    resolveAll(p.imgs, function (list) {
+    photosOf(p, function (list) {
         if (my !== cur) return;                           // only if still on this project
         thumbs.innerHTML = list.length > 1 ? list.map(function (u, j) {
           return '<button type="button" data-url="' + u + '" style="--ph:url(&quot;' + u + '&quot;);flex:none" aria-label="Photo ' + (j + 1) + '"></button>';
