@@ -1,26 +1,80 @@
-/* ticker + footer */
-/* ============ 03 footer ============ */
+/* ==========================================================================
+   footer.css — ticker, 3D call-to-action cube, link columns,
+   "areas we focus on" flip chips and a giant 3D TDM NETWORKS wordmark
+   ========================================================================== */
 .ticker{overflow:hidden;border-top:1px solid rgba(253,101,8,.16);border-bottom:1px solid rgba(253,101,8,.16);background:rgba(253,101,8,.05);padding:13px 0}
 .ticker .track{gap:0}
 .ticker i{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#4A3A2E;padding:0 26px;white-space:nowrap}
 .ticker i b{color:var(--orange);font-weight:500}
-#site-footer{position:relative;background:#F4EDE4}
-.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:clamp(26px,4vw,56px);padding:clamp(52px,6vw,84px) clamp(20px,4vw,56px)}
+#site-footer{position:relative;background:#F4EDE4;overflow:hidden;perspective:1400px}
+
+/* ---- call to action + 3D cube ---- */
+.fcta{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:30px;padding:clamp(56px,7vw,96px) clamp(20px,4vw,56px) clamp(20px,3vw,40px)}
+.fk{font-family:var(--f-mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--orange)}
+.fcta h3{margin:14px 0 26px;font-family:var(--f-display);font-weight:900;font-size:clamp(34px,5vw,72px);line-height:1;letter-spacing:-.03em;color:var(--paper);max-width:14ch}
+.fcta h3 em{font-style:italic;background:linear-gradient(90deg,#FE1616,#FD6508,#FE9D01);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fbtn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:50px;background:linear-gradient(135deg,#FE1616,#FD6508);color:#fff;
+  font-weight:600;font-size:15px;box-shadow:0 18px 40px -14px rgba(253,101,8,.7);transition:transform .25s,box-shadow .25s}
+.fbtn i{font-style:normal;transition:transform .25s}
+.fbtn:hover{transform:translateY(-3px);box-shadow:0 24px 50px -14px rgba(253,101,8,.85)}
+.fbtn:hover i{transform:translateX(5px)}
+
+.fcube-wrap{--s:clamp(120px,13vw,180px);position:relative;justify-self:center;width:var(--s);height:calc(var(--s) * 1.6);display:grid;place-items:center;perspective:900px;transform-style:preserve-3d}
+.fcube{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(20deg)}
+.fcube b{position:absolute;inset:0;display:grid;place-items:center;border-radius:18px;font-family:Archivo,var(--f-display);font-weight:900;
+  font-size:calc(var(--s) * .17);letter-spacing:-.02em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.35);
+  box-shadow:inset 0 0 40px rgba(255,255,255,.18);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fcube .s1{background:linear-gradient(145deg,#FF4A3D,#FE1616);transform:translateZ(calc(var(--s) / 2))}
+.fcube .s2{background:linear-gradient(145deg,#54C4E9,#2FA9D6);transform:rotateY(90deg) translateZ(calc(var(--s) / 2))}
+.fcube .s3{background:linear-gradient(145deg,#FF8A3D,#FD6508);transform:rotateY(180deg) translateZ(calc(var(--s) / 2))}
+.fcube .s4{background:linear-gradient(145deg,#FFBA3D,#FE9D01);transform:rotateY(-90deg) translateZ(calc(var(--s) / 2))}
+.fcube .s5{background:linear-gradient(145deg,#E0302B,#C9110F);transform:rotateX(90deg) translateZ(calc(var(--s) / 2))}
+.fcube .s6{background:#9E0D0B;transform:rotateX(-90deg) translateZ(calc(var(--s) / 2))}
+.fcube-shadow{position:absolute;left:10%;right:10%;bottom:0;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(70,35,10,.3),transparent);filter:blur(3px)}
+
+/* ---- columns ---- */
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1.2fr 1fr;gap:clamp(26px,4vw,56px);padding:clamp(30px,4vw,56px) clamp(20px,4vw,56px);border-top:1px solid rgba(29,19,12,.08)}
 .fcol h4{margin:0 0 20px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8C7A6B;font-weight:400}
 .fcol ul{margin:0;padding:0;list-style:none;display:grid;gap:13px}
-.fcol a{font-size:14.5px;color:#4A3A2E;transition:color .2s}
-.fcol a:hover{color:var(--orange)}
+.fcol a{position:relative;font-size:14.5px;color:#4A3A2E;transition:color .2s,padding .25s}
+.fcol a::before{content:"→";position:absolute;left:-18px;opacity:0;color:var(--orange);transition:opacity .25s,left .25s}
+.fcol a:hover{color:var(--orange);padding-left:18px}
+.fcol a:hover::before{opacity:1;left:0}
 .fblurb{max-width:34ch;font-size:14.5px;line-height:1.65;color:#6B5A4C;margin:16px 0 0}
 .flogo{height:40px;width:auto}
-.fnode{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#4A3A2E}
-.fnode i{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:0 0 auto;animation:ping 2.6s ease-in-out infinite}
-.fnode:nth-child(2) i{animation-delay:.4s}.fnode:nth-child(3) i{animation-delay:.8s}
-.fnode:nth-child(4) i{animation-delay:1.2s}.fnode:nth-child(5) i{animation-delay:1.6s}
-@keyframes ping{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(253,101,8,.45)}50%{opacity:.35;box-shadow:0 0 0 7px rgba(253,101,8,0)}}
-.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px clamp(20px,4vw,56px);border-top:1px solid rgba(29,19,12,.08);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8C7A6B}
+
+/* areas we focus on: chips that flip over in 3D on hover */
+.fcol .ftags{display:flex;flex-wrap:wrap;gap:8px}
+.ftags li{perspective:500px}
+.ftags span{position:relative;display:inline-block;padding:8px 14px;border-radius:30px;font-size:13px;color:#4A3A2E;background:#fff;border:1px solid rgba(29,19,12,.1);
+  transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,1.5,.5,1);cursor:default}
+.ftags span::after{content:attr(data-t);position:absolute;inset:-1px;display:grid;place-items:center;border-radius:30px;color:#fff;
+  background:linear-gradient(135deg,#FE1616,#FD6508);transform:rotateX(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ftags span:hover{transform:rotateX(180deg)}
+
+/* ---- giant 3D wordmark ---- */
+.fword{display:flex;justify-content:center;flex-wrap:wrap;gap:0 .25em;padding:0 clamp(12px,3vw,40px) clamp(10px,2vw,24px);transform-style:preserve-3d;user-select:none;
+  font-family:Archivo,var(--f-display);font-weight:900;font-size:clamp(54px,12.5vw,210px);line-height:.9;letter-spacing:-.05em}
+.fword span{display:inline-block;transform-origin:50% 100%;color:#FBF6EF;
+  text-shadow:0 1px 0 #EBD9C6,0 2px 0 #E6D2BC,0 3px 0 #E0CAB2,0 4px 0 #DAC2A8,0 5px 0 #D4BA9E,0 6px 0 #CEB294,0 7px 0 #C8AA8A,
+    0 14px 24px rgba(70,35,10,.25);-webkit-text-stroke:1px rgba(253,101,8,.35)}
+.fword span:first-child{color:transparent;background:linear-gradient(180deg,#FE1616,#FD6508 60%,#FE9D01);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;
+  text-shadow:none;filter:drop-shadow(0 1px 0 #C9110F) drop-shadow(0 2px 0 #C9110F) drop-shadow(0 3px 0 #A80E0C) drop-shadow(0 4px 0 #A80E0C) drop-shadow(0 14px 18px rgba(201,17,15,.35))}
+
+/* ---- bottom bar ---- */
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding:20px clamp(20px,4vw,56px);border-top:1px solid rgba(29,19,12,.08);font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8C7A6B}
 .fbar b{color:var(--orange);font-weight:500}
 .totop{margin-left:auto;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--edge);border-radius:6px;padding:11px 20px;color:var(--paper);cursor:pointer;background:none;font:inherit;transition:border-color .2s,transform .2s}
 .totop:hover{border-color:var(--orange);transform:translateY(-2px)}
 
-@media (max-width:900px){.fcols{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.fcols{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .fcta{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .fcta h3{margin-left:auto;margin-right:auto}
+  .fcols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .fcols{grid-template-columns:1fr}
+  .fcube-wrap{--s:110px}
+  .totop{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){ .ftags span{transition:none} }
