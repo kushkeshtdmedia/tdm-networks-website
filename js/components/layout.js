@@ -160,47 +160,67 @@
   var FOOTER = `
 <footer id="site-footer">
   <div class="ticker"><div class="track" id="tickTrack" data-dir="-1"></div></div>
+
+  <!-- call to action with a turning 3D cube -->
+  <div class="fcta">
+    <div class="fcta-txt js-fcol">
+      <span class="fk">Let’s work together</span>
+      <h3>Put your brand where <em>people</em> are.</h3>
+      <a class="fbtn" href="contact.html">Start a project <i>→</i></a>
+    </div>
+    <div class="fcube-wrap" aria-hidden="true">
+      <div class="fcube" id="fCube">
+        <b class="s1">Retail</b><b class="s2">MICE</b><b class="s3">Digital</b><b class="s4">Gifting</b><b class="s5">TDM</b><b class="s6">TDM</b>
+      </div>
+      <span class="fcube-shadow"></span>
+    </div>
+  </div>
+
   <div class="fcols">
     <div class="fcol js-fcol">
       <img class="flogo" alt="TDM Networks" id="flogo" src="assets/img/logo-footer.png" />
-      <p class="fblurb">An advertising and marketing group putting brands in front of people — on the road, on screen, online and in the room.</p>
+      <p class="fblurb">An advertising and marketing company putting brands in front of people — in the store, on screen, online and in the room.</p>
     </div>
     <div class="fcol js-fcol">
-      <h4>Services</h4>
+      <h4>What we do</h4>
       <ul>
-        <li><a href="index.html#modules">Retail branding</a></li>
-        <li><a href="index.html#modules">MICE &amp; events</a></li>
-        <li><a href="digital-marketing.html">Digital marketing</a></li>
-        <li><a href="index.html#modules">Merchandise</a></li>
-        <li><a href="index.html#modules">Experiential</a></li>
+        <li><a href="services.html#retail-branding">Retail branding</a></li>
+        <li><a href="services.html#mice">MICE &amp; events</a></li>
+        <li><a href="services.html#digital-marketing">Digital marketing</a></li>
+        <li><a href="services.html#merchandise">Merchandise &amp; gifting</a></li>
+        <li><a href="services.html#experiential">Experiential</a></li>
+      </ul>
+    </div>
+    <div class="fcol js-fcol">
+      <h4>Areas we focus on</h4>
+      <ul class="ftags">
+        <li><span data-t="Retail &amp; FMCG">Retail &amp; FMCG</span></li>
+        <li><span data-t="Education">Education</span></li>
+        <li><span data-t="Healthcare">Healthcare</span></li>
+        <li><span data-t="Fashion &amp; beauty">Fashion &amp; beauty</span></li>
+        <li><span data-t="Home &amp; interiors">Home &amp; interiors</span></li>
+        <li><span data-t="Corporate">Corporate</span></li>
       </ul>
     </div>
     <div class="fcol js-fcol">
       <h4>Company</h4>
       <ul>
-        <li><a href="about.html">About</a></li>
-        <li><a href="index.html#clients"><span class="roll-up">Case studies</span></a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="index.html#testimonials">Testimonials</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="index.html#clients">Our clients</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
-    <div class="fcol js-fcol">
-      <h4>Global nodes</h4>
-      <ul>
-        <li class="fnode"><i></i> San Francisco</li>
-        <li class="fnode"><i></i> New York</li>
-        <li class="fnode"><i></i> London</li>
-        <li class="fnode"><i></i> Singapore</li>
-        <li class="fnode"><i></i> Tokyo</li>
-      </ul>
-    </div>
   </div>
+
+  <!-- giant 3D wordmark -->
+  <div class="fword" id="fWord" aria-hidden="true"><span>TDM</span><span>NETWORKS</span></div>
+
   <div class="fbar">
-    <span>© 2026 TDM Group Holdings</span>
-    <span>Uptime <b id="uptime">00:00</b></span>
-    <span>All systems nominal</span>
-    <button class="totop" id="toTop">↑ Back to top</button>
+    <span>© 2026 TDM Networks · A unit of TDM Group</span>
+    <span>Made in India</span>
+    <button class="totop" id="toTop" type="button">↑ Back to top</button>
   </div>
 </footer>`;
 
